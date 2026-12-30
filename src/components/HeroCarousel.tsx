@@ -178,9 +178,9 @@ export function HeroCarousel({ banners }: HeroCarouselProps) {
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/20 pt-5 text-xs font-medium uppercase tracking-[0.14em] text-slate-200 sm:text-sm">
               <span>Domestic &amp; International</span>
               <span className="hidden h-1 w-1 rounded-full bg-gold-400 sm:inline-block" />
-              <span>Honeymoon &amp; Group Tours</span>
+              <span>Honeymoon Trips &amp; Family Tours</span>
               <span className="hidden h-1 w-1 rounded-full bg-gold-400 sm:inline-block" />
-              <span>Tirunelveli • Tamil Nadu</span>
+              <span>17+ Years • Direct Supplier</span>
             </div>
           </div>
         </div>

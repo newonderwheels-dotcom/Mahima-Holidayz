@@ -88,7 +88,7 @@ export const SERVICES: ServiceItem[] = [
     id: "honeymoon-packages",
     title: "Honeymoon Packages",
     description:
-      "Memorable romantic getaways with scenic stays, sightseeing, and personalised itineraries for newlyweds.",
+      "Memorable honeymoon trips and romantic getaways with scenic stays, sightseeing, and personalised itineraries for newlyweds.",
     icon: "heart",
     category: "domestic",
   },
@@ -134,9 +134,9 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "family-holiday-packages",
-    title: "Family Holiday Packages",
+    title: "Family Tour Packages",
     description:
-      "Comfortable multi-generational vacations with balanced sightseeing, relaxed pacing, and family-friendly stays.",
+      "Comfortable multi-generational family tours with balanced sightseeing, relaxed pacing, and family-friendly stays.",
     icon: "users",
     category: "general",
   },
@@ -243,8 +243,8 @@ export const POPULAR_DESTINATIONS: PopularDestination[] = [
     name: "Kerala",
     region: "South India",
     category: "domestic",
-    image: "/images/destinations/kerala.jpg",
-    tagline: "Emerald backwaters, houseboats & lush palms",
+    image: "/images/tours/kerala-backwaters-boating.jpeg",
+    tagline: "Emerald backwaters, boating & lush palms",
   },
   {
     name: "Goa",
@@ -255,14 +255,23 @@ export const POPULAR_DESTINATIONS: PopularDestination[] = [
   },
 ];
 
+export const REAL_TOUR_VIDEO = {
+  src: "/images/tours/tour-memories-video.mp4",
+  poster: "/images/tours/tea-estate-group-celebration.jpeg",
+  title: "MAHIMA HOLIDAYZ — Real Tour Memories",
+  caption: "Moments captured with our happy travellers on tour.",
+} as const;
+
 export const GALLERY_CATEGORIES = [
   { id: "all", label: "All Photos" },
-  { id: "international", label: "International" },
-  { id: "india", label: "Indian Destinations" },
-  { id: "mountains", label: "Mountains" },
-  { id: "beaches", label: "Beaches" },
-  { id: "hotels", label: "Hotels" },
-  { id: "family", label: "Family Holidays" },
   { id: "group", label: "Group Tours" },
+  { id: "family", label: "Family Tours" },
+  { id: "india", label: "Indian Destinations" },
+  { id: "mountains", label: "Hills & Nature" },
+  { id: "pilgrimage", label: "Shirdi & Heritage" },
+  { id: "hotels", label: "Stays & Hospitality" },
+  { id: "awards", label: "Awards & Recognition" },
+  { id: "international", label: "International" },
+  { id: "beaches", label: "Beaches" },
   { id: "posters", label: "Package Posters" },
 ] as const;

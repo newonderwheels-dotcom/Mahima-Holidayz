@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Mail, MapPin, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Mail, MapPin, ShieldCheck, UserCheck } from "lucide-react";
 import { BUSINESS_INFO, SERVICES, buildWhatsAppUrl } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about MAHIMA HOLIDAYZ in Tirunelveli, Tamil Nadu, founded by V. Balaji Venkatraman. Domestic and international tour packages, flights, honeymoon trips, group tours & visa assistance.",
+    "Learn about MAHIMA HOLIDAYZ in Tirunelveli, Tamil Nadu, led by FOUNDER V. Balaji Venkatraman. Past 17 years as a direct supplier offering domestic and international tour packages, Honeymoon Trips, Family Tour Packages, School and College Tour Packages, and Corporate Tours with best price and best service.",
 };
 
 export default function AboutPage() {
@@ -65,19 +65,33 @@ export default function AboutPage() {
             </div>
 
             <p className="text-lg leading-relaxed text-slate-700">
-              MAHIMA HOLIDAYZ is dedicated to making every journey memorable. We provide
-              domestic and international holiday packages, flight bookings, honeymoon
-              trips, group tours, corporate travel and visa assistance. Our goal is to
-              provide comfortable travel experiences, personalised services and
-              unforgettable holiday memories.
+              MAHIMA HOLIDAYZ is dedicated to making every journey memorable. For the{" "}
+              <strong className="font-bold text-navy-900">past 17 years</strong>, we have
+              been operating as a{" "}
+              <strong className="font-bold text-navy-900">direct supplier</strong> offering
+              domestic and international tour packages,{" "}
+              <strong className="font-semibold text-navy-900">Honeymoon Trips</strong>,{" "}
+              <strong className="font-semibold text-navy-900">Family Tour Packages</strong>,{" "}
+              <strong className="font-semibold text-navy-900">
+                School and College Tour Packages
+              </strong>
+              ,{" "}
+              <strong className="font-semibold text-navy-900">Corporate Tours</strong>,
+              doctors special tours, flight bookings, and visa assistance — delivering the{" "}
+              <strong className="font-bold text-navy-900">
+                best price and best service
+              </strong>
+              .
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {[
-                "Personalised domestic & international planning",
-                "Specialised honeymoon & family itineraries",
-                "School, college & corporate group coordination",
-                "Doctors special tour packages",
+                "Domestic & international tour packages",
+                "Honeymoon Trips & Family Tour Packages",
+                "School and College Tour Packages",
+                "Corporate Tours & doctors special packages",
+                "Direct supplier — best price & best service",
+                "Past 17 years of trusted travel experience",
                 "Flight ticket booking support",
                 "Guided visa documentation assistance",
               ].map((point) => (
@@ -103,24 +117,30 @@ export default function AboutPage() {
                 />
               </div>
               <div className="mt-5 text-center sm:text-left">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-gold-400 ring-1 ring-gold-400/30">
-                  <UserCheck className="h-4 w-4" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em]">
+                <div className="inline-flex items-center gap-2 rounded-full bg-gold-400/15 px-4 py-1.5 text-gold-400 ring-1 ring-gold-400/50">
+                  <UserCheck className="h-4 w-4 stroke-[2.5]" />
+                  <span className="font-display text-sm font-black uppercase tracking-[0.22em]">
                     {BUSINESS_INFO.founderTitle}
                   </span>
                 </div>
                 <h2 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-wide leading-tight sm:text-3xl">
                   {BUSINESS_INFO.founder}
                 </h2>
-                <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
                   {BUSINESS_INFO.name} • Tirunelveli
                 </p>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-slate-200">
-                Under the dedicated leadership of Founder {BUSINESS_INFO.founder}, MAHIMA
-                HOLIDAYZ serves families, honeymooners, students, doctors, and corporate
-                groups from Palayamkottai, Tirunelveli and across Tamil Nadu with personal
-                care and transparent guidance.
+                Under the dedicated leadership of{" "}
+                <strong className="font-black uppercase tracking-wide text-white">
+                  {BUSINESS_INFO.founderTitle}
+                </strong>{" "}
+                <strong className="font-bold text-white">{BUSINESS_INFO.founder}</strong>,
+                MAHIMA HOLIDAYZ offers domestic and international tour packages, Honeymoon
+                Trips, Family Tour Packages, School and College Tour Packages, doctors
+                special tours, and Corporate Tours — operating as a direct supplier with the
+                best price and best service for the past 17 years from Palayamkottai,
+                Tirunelveli and across Tamil Nadu.
               </p>
               <div className="mt-5 space-y-2 border-t border-white/15 pt-4 text-sm text-slate-200">
                 <p className="flex items-start gap-2">
@@ -141,8 +161,78 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Award & Recognition Section */}
+      <section id="awards" className="scroll-mt-20 border-t border-slate-100 bg-ice-50 py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto w-full max-w-sm lg:col-span-4">
+            <div className="overflow-hidden rounded-3xl border border-gold-400/50 bg-white p-3 shadow-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/tours/iita-dubai-award-certificate.jpeg"
+                alt="IITA Awards Dubai Edition Certificate of Appreciation presented to Mahima Holidayz Tirunelveli"
+                loading="lazy"
+                className="aspect-[3/4] w-full rounded-2xl object-contain"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-8">
+            <span className="inline-flex items-center gap-2 rounded-full bg-gold-400/20 px-4 py-1.5 text-xs font-black uppercase tracking-[0.2em] text-navy-900 ring-1 ring-gold-500/40">
+              <Award className="h-4 w-4 text-gold-500" />
+              Recognised Excellence
+            </span>
+            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+              IITA Awards — Dubai Edition Certificate of Appreciation
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-700">
+              Presented to <strong className="font-bold text-navy-900">Mahima Holidayz – Tirunelveli</strong> on{" "}
+              <strong className="font-semibold text-navy-900">12th August 2020</strong> by
+              IITA Awards (Dubai Edition) in recognition of extraordinary service and
+              dedication to the travel profession.
+            </p>
+
+            {/* Founder & Traveller moments */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  src: "/images/tours/misty-hill-viewpoint-group.jpeg",
+                  caption: "Misty Hill Viewpoint Tour",
+                },
+                {
+                  src: "/images/tours/founder-family-hotel-welcome.jpeg",
+                  caption: "Personal Guest Hospitality",
+                },
+                {
+                  src: "/images/tours/shirdi-sai-darshan-couple.jpeg",
+                  caption: "Shirdi Pilgrimage Tours",
+                },
+                {
+                  src: "/images/tours/tourist-coach-night-departure.jpeg",
+                  caption: "Group Coach Coordination",
+                },
+              ].map((m) => (
+                <div
+                  key={m.src}
+                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={m.src}
+                    alt={m.caption}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover object-top"
+                  />
+                  <p className="px-3 py-2 text-xs font-semibold text-navy-900">
+                    {m.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Full services quick list */}
-      <section className="bg-ice-50 py-16">
+      <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">
             11 Travel Services Under One Roof

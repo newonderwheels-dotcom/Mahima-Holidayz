@@ -76,6 +76,26 @@ export function GalleryGrid({ items, initialCategory = "all" }: GalleryGridProps
     };
   }, []);
 
+  // Keyboard navigation when lightbox is open
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        setActiveIndex((prev) =>
+          prev === null || filtered.length === 0
+            ? prev
+            : (prev - 1 + filtered.length) % filtered.length
+        );
+      } else if (e.key === "ArrowRight") {
+        setActiveIndex((prev) =>
+          prev === null || filtered.length === 0 ? prev : (prev + 1) % filtered.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeIndex, filtered.length]);
+
   const currentItem = activeIndex !== null ? filtered[activeIndex] : null;
 
   return (
@@ -84,7 +104,7 @@ export function GalleryGrid({ items, initialCategory = "all" }: GalleryGridProps
       <div
         role="group"
         aria-label="Filter gallery by category"
-        className="mb-10 flex flex-wrap justify-center gap-2"
+        className="mb-6 flex flex-wrap justify-center gap-2"
       >
         {GALLERY_CATEGORIES.map((cat) => {
           const active = selectedCategory === cat.id;
@@ -92,7 +112,10 @@ export function GalleryGrid({ items, initialCategory = "all" }: GalleryGridProps
             <button
               key={cat.id}
               type="button"
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => {
+                setSelectedCategory(cat.id);
+                setActiveIndex(null);
+              }}
               aria-pressed={active}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire-600 ${
                 active
@@ -106,6 +129,11 @@ export function GalleryGrid({ items, initialCategory = "all" }: GalleryGridProps
         })}
       </div>
 
+      {/* Results count */}
+      <p className="mb-8 text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+        Showing {filtered.length} {filtered.length === 1 ? "photo" : "photos"}
+      </p>
+
       {/* Empty category notice */}
       {filtered.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-slate-300 bg-ice-50 px-6 py-16 text-center">
@@ -118,35 +146,39 @@ export function GalleryGrid({ items, initialCategory = "all" }: GalleryGridProps
           </p>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
           {filtered.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => openLightbox(idx)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy-900 text-left shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire-600"
+              className={`group relative block w-full break-inside-avoid overflow-hidden rounded-2xl text-left shadow-sm ring-1 ring-slate-200/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire-600 ${
+                item.fit === "contain" ? "bg-slate-50" : "bg-navy-900"
+              }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.imageUrl}
                 alt={item.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className={`block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                  item.fit === "contain" ? "object-contain" : "object-cover object-top"
+                }`}
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent opacity-90 transition-opacity group-hover:opacity-100"
+                className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/15 to-transparent opacity-90 transition-opacity group-hover:opacity-100"
               />
-              <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-navy-900 opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+              <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-navy-900 opacity-0 shadow-md transition-opacity group-hover:opacity-100">
                 <ZoomIn className="h-4 w-4" />
               </span>
               <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                <p className="font-display text-base font-bold leading-snug">
+                <p className="font-display text-sm font-bold leading-snug sm:text-base">
                   {item.title}
                 </p>
                 {item.location && (
                   <p className="mt-1 flex items-center gap-1 text-xs text-slate-200">
-                    <MapPin className="h-3.5 w-3.5 text-gold-400" />
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-gold-400" />
                     <span>{item.location}</span>
                   </p>
                 )}

@@ -66,13 +66,17 @@ export function Footer() {
             </div>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-slate-300">
-            Dedicated to making every journey memorable with comfortable travel experiences,
-            personalised services, and unforgettable holiday memories.
+            Direct supplier delivering domestic &amp; international tour packages,
+            Honeymoon Trips, Family Tour Packages, School &amp; College Tour Packages, and
+            Corporate Tours with the best price and best service for the past 17 years.
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-white/10">
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-white/10">
             <UserCheck className="h-3.5 w-3.5 text-gold-400" />
             <span>
-              {BUSINESS_INFO.founderTitle}: {BUSINESS_INFO.founder}
+              <strong className="font-black uppercase tracking-wider text-gold-400">
+                {BUSINESS_INFO.founderTitle}:
+              </strong>{" "}
+              {BUSINESS_INFO.founder}
             </span>
           </div>
         </div>

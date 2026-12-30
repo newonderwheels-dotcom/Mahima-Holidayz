@@ -25,9 +25,9 @@ export default async function DomesticToursPage() {
       <section className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-24">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/destinations/kashmir.jpg"
-          alt="Dal Lake Kashmir mountains"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          src="/images/tours/tea-estate-group-walk.jpeg"
+          alt="MAHIMA HOLIDAYZ domestic group tour in misty tea plantations"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
         />
         <div
           aria-hidden="true"
@@ -106,6 +106,75 @@ export default async function DomesticToursPage() {
                         <span>Enquire</span>
                       </a>
                     </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Real Domestic Group & Pilgrimage Highlights */}
+          <div className="mt-20">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-sapphire-600">
+              Real Domestic Journeys
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">
+              South India, School Tours &amp; Shirdi Pilgrimage
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-slate-600">
+              Authentic moments from our domestic tours across tea estates, Mysore Palace,
+              Chamundi Hill, Western Ghats viewpoints, and Shirdi Sai Baba temple visits.
+            </p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  src: "/images/tours/tea-estate-group-walk.jpeg",
+                  title: "Tea Estate Group Tours",
+                  desc: "Guided South India hill-station departures",
+                },
+                {
+                  src: "/images/tours/mysore-palace-school-tour.jpeg",
+                  title: "Mysore Palace School Tours",
+                  desc: "Safe, educational student excursions",
+                },
+                {
+                  src: "/images/tours/chamundi-hill-mysore-statue.jpeg",
+                  title: "Chamundi Hill Heritage, Mysore",
+                  desc: "Iconic Karnataka sightseeing landmark",
+                },
+                {
+                  src: "/images/tours/shirdi-sansthan-entrance.jpeg",
+                  title: "Shree Saibaba Sansthan, Shirdi",
+                  desc: "Guided Shirdi pilgrimage darshan packages",
+                },
+                {
+                  src: "/images/tours/hilltop-valley-panorama.jpeg",
+                  title: "Western Ghats Valley Tours",
+                  desc: "Scenic hilltop viewpoints & nature stays",
+                },
+                {
+                  src: "/images/tours/tour-group-hotel-stop.jpeg",
+                  title: "Guided Group Hospitality",
+                  desc: "Comfortable hotel & dining stops on tour",
+                },
+              ].map((item) => (
+                <div
+                  key={item.src}
+                  className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-navy-900">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-display text-lg font-bold text-navy-900">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600">{item.desc}</p>
                   </div>
                 </div>
               ))}

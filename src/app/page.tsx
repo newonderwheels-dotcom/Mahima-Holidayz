@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass, Globe, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import { ArrowRight, Award, Compass, Film, Globe, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import {
   BUSINESS_INFO,
   POPULAR_DESTINATIONS,
+  REAL_TOUR_VIDEO,
   SERVICES,
   buildWhatsAppUrl,
 } from "@/lib/constants";
@@ -37,22 +38,22 @@ export default async function HomePage() {
             {
               icon: Globe,
               title: "Domestic & International",
-              desc: "Curated tours across India, Asia, Middle East & Europe",
+              desc: "Tour packages across India, Asia, Middle East & Europe",
             },
             {
               icon: Sparkles,
-              title: "Personalised Itineraries",
-              desc: "Honeymoons, families, students, doctors & corporate groups",
+              title: "Honeymoon & Family Tours",
+              desc: "Honeymoon Trips, Family Tour Packages, School, College & Corporate Tours",
             },
             {
               icon: ShieldCheck,
-              title: "Trusted Guidance",
-              desc: "Flight bookings, visa assistance & end-to-end trip support",
+              title: "17+ Years • Direct Supplier",
+              desc: "Best price and best service for the past 17 years",
             },
             {
               icon: Compass,
               title: "Direct WhatsApp Desk",
-              desc: "Fast, friendly enquiries with Founder V. Balaji Venkatraman's team",
+              desc: "Fast, friendly enquiries with FOUNDER V. Balaji Venkatraman's team",
             },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3.5">
@@ -181,8 +182,10 @@ export default async function HomePage() {
                 Our Services
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-                From honeymoon trips and family holidays to school tours, doctors special
-                departures, flights, and visa assistance — everything handled with care.
+                From Honeymoon Trips and Family Tour Packages to School and College Tour
+                Packages, Corporate Tours, doctors special departures, flights, and visa
+                assistance — direct supplier with the best price and best service for the
+                past 17 years.
               </p>
             </div>
             <Link
@@ -242,8 +245,8 @@ export default async function HomePage() {
                 <p className="font-display text-xl font-extrabold uppercase tracking-wide sm:text-2xl">
                   {BUSINESS_INFO.founder}
                 </p>
-                <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.22em] text-gold-400 ring-1 ring-gold-400/30">
-                  <UserCheck className="h-3.5 w-3.5" />
+                <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-gold-400/15 px-4 py-1.5 font-display text-sm font-black uppercase tracking-[0.22em] text-gold-400 ring-1 ring-gold-400/50">
+                  <UserCheck className="h-4 w-4 stroke-[2.5]" />
                   {BUSINESS_INFO.founderTitle}
                 </p>
               </div>
@@ -258,11 +261,16 @@ export default async function HomePage() {
               About MAHIMA HOLIDAYZ
             </h2>
             <p className="mt-5 text-base leading-relaxed text-slate-700">
-              MAHIMA HOLIDAYZ is dedicated to making every journey memorable. We provide
-              domestic and international holiday packages, flight bookings, honeymoon
-              trips, group tours, corporate travel and visa assistance. Our goal is to
-              provide comfortable travel experiences, personalised services and
-              unforgettable holiday memories.
+              MAHIMA HOLIDAYZ is dedicated to making every journey memorable. Operating as
+              a <strong className="font-bold text-navy-900">direct supplier</strong> for
+              the <strong className="font-bold text-navy-900">past 17 years</strong>, we
+              provide domestic and international tour packages, Honeymoon Trips, Family
+              Tour Packages, School and College Tour Packages, Corporate Tours, flight
+              bookings, and visa assistance — delivering the{" "}
+              <strong className="font-bold text-navy-900">
+                best price and best service
+              </strong>
+              .
             </p>
             <div className="mt-6 flex items-center gap-4 rounded-2xl border border-ice-200 bg-ice-50 p-5">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full ring-2 ring-navy-900/10 shadow-sm">
@@ -275,7 +283,7 @@ export default async function HomePage() {
                 />
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-sapphire-600">
+                <p className="font-display text-sm font-black uppercase tracking-[0.14em] text-sapphire-600">
                   {BUSINESS_INFO.founderTitle} &amp; Head Office
                 </p>
                 <p className="mt-0.5 font-display text-lg font-extrabold text-navy-900">
@@ -306,7 +314,178 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7. PHOTO GALLERY PREVIEW */}
+      {/* 7. REAL JOURNEYS & AWARD RECOGNITION */}
+      <section className="border-t border-slate-100 bg-white py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-sapphire-600">
+                Authentic Travel Moments
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+                Real Journeys &amp; Happy Travellers
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
+                Real photographs from MAHIMA HOLIDAYZ family tours, school trips, hill
+                station escapes, coach departures, jeep safaris, and Shirdi pilgrimage
+                journeys over the past 17 years.
+              </p>
+            </div>
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-sapphire-600"
+            >
+              <span>See All Photos</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Real tour highlights bento grid */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                src: "/images/tours/family-nature-group-tour.jpeg",
+                title: "Family Tour Packages",
+                subtitle: "Multi-generational holidays filled with joy",
+                aspect: "aspect-square",
+              },
+              {
+                src: "/images/tours/mysore-palace-school-tour.jpeg",
+                title: "School & College Tour Packages",
+                subtitle: "Educational visits to iconic Mysore Palace",
+                aspect: "aspect-square",
+              },
+              {
+                src: "/images/tours/wild-window-homestay-family.jpeg",
+                title: "Handpicked Family Stays",
+                subtitle: "Wild Window Forest View Home Stay",
+                aspect: "aspect-[4/3]",
+              },
+              {
+                src: "/images/tours/western-ghats-viewpoint-team.jpeg",
+                title: "Hill Station Viewpoints",
+                subtitle: "Western Ghats escapes with our Founder",
+                aspect: "aspect-[4/3]",
+              },
+              {
+                src: "/images/tours/tourist-coach-night-departure.jpeg",
+                title: "Group Coach Tours",
+                subtitle: "Well-coordinated departures across South India",
+                aspect: "aspect-[4/3]",
+              },
+              {
+                src: "/images/tours/shirdi-sansthan-entrance.jpeg",
+                title: "Shirdi Pilgrimage Tours",
+                subtitle: "Guided Shree Saibaba Sansthan darshan",
+                aspect: "aspect-[4/3]",
+              },
+            ].map((item) => (
+              <Link
+                key={item.src}
+                href="/gallery"
+                className="reveal-on-scroll group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className={`overflow-hidden bg-navy-900 ${item.aspect}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-display text-base font-bold text-navy-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-600">{item.subtitle}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Video + Jeep Safari + Award Recognition Trio */}
+          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+            {/* Real Tour Video */}
+            <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-navy-950 text-white shadow-xl lg:col-span-6">
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
+                <Film className="h-4 w-4 text-gold-400" />
+                <span className="font-display text-xs font-bold uppercase tracking-[0.18em] text-gold-400">
+                  Real Tour Video Highlight
+                </span>
+              </div>
+              <video
+                src={REAL_TOUR_VIDEO.src}
+                poster={REAL_TOUR_VIDEO.poster}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full flex-1 bg-black object-contain"
+              >
+                Your browser does not support embedded video playback.
+              </video>
+              <div className="p-5">
+                <h3 className="font-display text-lg font-bold">
+                  {REAL_TOUR_VIDEO.title}
+                </h3>
+                <p className="mt-1 text-sm text-slate-300">{REAL_TOUR_VIDEO.caption}</p>
+              </div>
+            </div>
+
+            {/* Portrait Jeep Safari Card */}
+            <Link
+              href="/gallery"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl lg:col-span-3"
+            >
+              <div className="aspect-[3/4] w-full overflow-hidden bg-navy-900">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/tours/jeep-safari-mountain-adventure.jpeg"
+                  alt="4x4 Mountain Jeep Safari Excursion"
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="font-display text-base font-bold text-navy-900">
+                  4x4 Jeep Safari Tours
+                </h3>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  Scenic off-road hill station adventures
+                </p>
+              </div>
+            </Link>
+
+            {/* Portrait IITA Dubai Award Card */}
+            <Link
+              href="/about#awards"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-gold-400/50 bg-gradient-to-b from-navy-900 to-navy-950 p-4 text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl lg:col-span-3"
+            >
+              <div className="mb-3 flex items-center gap-2 text-gold-400">
+                <Award className="h-4 w-4" />
+                <span className="font-display text-xs font-black uppercase tracking-[0.18em]">
+                  IITA Award • Dubai
+                </span>
+              </div>
+              <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl bg-white p-1.5 shadow-md">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/tours/iita-dubai-award-certificate.jpeg"
+                  alt="IITA Awards Dubai Edition Certificate of Appreciation presented to Mahima Holidayz Tirunelveli"
+                  loading="lazy"
+                  className="h-full w-full rounded-xl object-contain"
+                />
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-slate-200">
+                Certificate of Appreciation presented to Mahima Holidayz – Tirunelveli
+                (12 Aug 2020).
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. PHOTO GALLERY PREVIEW (Remaining 8 unique uploaded tour photos) */}
       <section className="bg-ice-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
@@ -318,8 +497,8 @@ export default async function HomePage() {
                 Photo Gallery
               </h2>
               <p className="mt-2 max-w-xl text-sm text-slate-600 sm:text-base">
-                Glimpses of international skylines, mountain escapes, serene beaches,
-                partner stays, and group holidays.
+                More real moments from our tea estate walks, Mysore heritage visits,
+                Shirdi darshan trips, hilltop viewpoints, and group hospitality stops.
               </p>
             </div>
             <Link
@@ -332,28 +511,41 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {gallery.slice(0, 8).map((item) => (
-              <Link
-                key={item.id}
-                href="/gallery"
-                className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy-900 shadow-sm ring-1 ring-slate-200/70"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.imageUrl}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"
-                />
-                <p className="absolute bottom-3 left-3.5 right-3.5 text-sm font-semibold text-white">
-                  {item.title}
-                </p>
-              </Link>
-            ))}
+            {gallery
+              .filter((item) =>
+                [
+                  "real-tea-estate-walk",
+                  "real-misty-hill-viewpoint",
+                  "real-hilltop-valley-panorama",
+                  "real-chamundi-hill-mysore",
+                  "real-tour-group-hotel-stop",
+                  "real-founder-family-hotel",
+                  "real-shirdi-sai-darshan-couple",
+                  "real-shirdi-sai-heritage",
+                ].includes(item.id)
+              )
+              .map((item) => (
+                <Link
+                  key={item.id}
+                  href="/gallery"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-navy-900 shadow-sm ring-1 ring-slate-200/70"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent"
+                  />
+                  <p className="absolute bottom-3 left-3.5 right-3.5 text-sm font-semibold text-white">
+                    {item.title}
+                  </p>
+                </Link>
+              ))}
           </div>
         </div>
       </section>

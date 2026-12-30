@@ -73,7 +73,7 @@ export default async function ContactPage({
                     />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">
+                    <p className="font-display text-sm font-black uppercase tracking-[0.18em] text-gold-400">
                       {BUSINESS_INFO.founderTitle}
                     </p>
                     <p className="mt-0.5 text-base font-bold text-white">

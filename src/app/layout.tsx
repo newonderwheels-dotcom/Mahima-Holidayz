@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     template: "%s | MAHIMA HOLIDAYZ",
   },
   description:
-    "Explore the world with MAHIMA HOLIDAYZ, Tirunelveli. Domestic & international tour packages, Dubai, Malaysia, Singapore, Europe, Switzerland, Kashmir, Manali, Shimla, Kerala, Goa, honeymoon trips, flight bookings & visa assistance.",
+    "Explore the world with MAHIMA HOLIDAYZ, Tirunelveli. Direct supplier with best price and best service for the past 17 years: domestic & international tour packages, Honeymoon Trips, Family Tour Packages, School and College Tour Packages, Corporate Tours, flight bookings & visa assistance.",
   keywords: [
     "MAHIMA HOLIDAYZ",
     "travel agency Tirunelveli",

@@ -56,6 +56,8 @@ export type GalleryCategory =
   | "hotels"
   | "family"
   | "group"
+  | "pilgrimage"
+  | "awards"
   | "posters";
 
 export interface GalleryItem {
@@ -66,6 +68,7 @@ export interface GalleryItem {
   imageUrl: string;
   sortOrder: number;
   createdAt: string;
+  fit?: "cover" | "contain";
 }
 
 export type EnquiryStatus = "new" | "contacted" | "closed";
