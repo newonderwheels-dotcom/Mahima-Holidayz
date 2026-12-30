@@ -217,8 +217,8 @@ export const INITIAL_SITE_STORE: SiteStore = {
       category: "domestic",
       tags: ["Group Tour", "Domestic", "Mountains"],
       duration: "10 Nights / 11 Days",
-      price: 19000,
-      priceLabel: "per person",
+      price: null,
+      priceLabel: "Contact for pricing",
       shortDescription:
         "An unforgettable 10 Nights / 11 Days group tour covering Delhi, Agra, Srinagar, Pahalgam, Gulmarg, Sonamarg, a Shikara Ride, and train journey from Kerala.",
       bannerImage: "/images/destinations/kashmir.jpg",
@@ -257,7 +257,7 @@ export const INITIAL_SITE_STORE: SiteStore = {
       bookingConditions: [],
       importantInfo: [
         "Exact departure dates, day-wise itinerary, hotel names, meals, and exclusions are from the supplied original poster. Enquire on WhatsApp for the full poster.",
-        "Package price shown is ₹19,000 per person as provided.",
+        "Package pricing is shared on WhatsApp enquiry based on your preferred travel dates and requirements.",
       ],
       featured: true,
       sortOrder: 3,
