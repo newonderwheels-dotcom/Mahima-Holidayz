@@ -90,43 +90,33 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-6">
-            <div className="overflow-hidden rounded-3xl shadow-xl ring-1 ring-slate-200/70">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/gallery/group-tour.jpg"
-                alt="Group holiday viewpoint with MAHIMA HOLIDAYZ"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
-
             {/* Founder Highlight Card */}
-            <div className="rounded-3xl border border-ice-200 bg-gradient-to-br from-navy-900 to-navy-800 p-7 text-white shadow-xl">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl ring-2 ring-gold-400/70 shadow-lg">
-                  <Image
-                    src={BUSINESS_INFO.founderImage}
-                    alt={`${BUSINESS_INFO.founder}, ${BUSINESS_INFO.founderTitle} of ${BUSINESS_INFO.name}`}
-                    width={112}
-                    height={112}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 text-gold-400">
-                    <UserCheck className="h-4 w-4" />
-                    <span className="text-xs font-bold uppercase tracking-[0.2em]">
-                      {BUSINESS_INFO.founderTitle}
-                    </span>
-                  </div>
-                  <h2 className="mt-2 font-display text-2xl font-extrabold leading-tight">
-                    {BUSINESS_INFO.founder}
-                  </h2>
-                  <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
-                    {BUSINESS_INFO.name} • Tirunelveli
-                  </p>
-                </div>
+            <div className="overflow-hidden rounded-3xl border border-ice-200 bg-gradient-to-br from-navy-900 to-navy-950 p-5 text-white shadow-2xl sm:p-7">
+              <div className="overflow-hidden rounded-2xl ring-2 ring-gold-400/50 shadow-lg">
+                <Image
+                  src={BUSINESS_INFO.founderImage}
+                  alt={`${BUSINESS_INFO.founder}, ${BUSINESS_INFO.founderTitle} of ${BUSINESS_INFO.name}`}
+                  width={1024}
+                  height={938}
+                  priority
+                  className="aspect-[1024/938] w-full object-cover object-top"
+                />
               </div>
-              <p className="mt-5 text-sm leading-relaxed text-slate-200">
+              <div className="mt-5 text-center sm:text-left">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-gold-400 ring-1 ring-gold-400/30">
+                  <UserCheck className="h-4 w-4" />
+                  <span className="text-xs font-bold uppercase tracking-[0.2em]">
+                    {BUSINESS_INFO.founderTitle}
+                  </span>
+                </div>
+                <h2 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-wide leading-tight sm:text-3xl">
+                  {BUSINESS_INFO.founder}
+                </h2>
+                <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
+                  {BUSINESS_INFO.name} • Tirunelveli
+                </p>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-slate-200">
                 Under the dedicated leadership of Founder {BUSINESS_INFO.founder}, MAHIMA
                 HOLIDAYZ serves families, honeymooners, students, doctors, and corporate
                 groups from Palayamkottai, Tirunelveli and across Tamil Nadu with personal

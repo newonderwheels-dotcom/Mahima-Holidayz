@@ -227,32 +227,22 @@ export default async function HomePage() {
       {/* 6. ABOUT PREVIEW */}
       <section className="bg-white py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl shadow-2xl shadow-navy-900/15 ring-1 ring-slate-200/70">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/gallery/group-tour.jpg"
-                alt="Happy travellers enjoying a scenic mountain holiday with MAHIMA HOLIDAYZ"
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-            {/* Founder floating badge */}
-            <div className="mt-4 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl sm:absolute sm:-bottom-6 sm:right-6 sm:mt-0 sm:max-w-xs">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full ring-2 ring-navy-900/15 shadow-sm">
+          <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-b from-navy-900 to-navy-950 p-3 shadow-2xl shadow-navy-900/20">
+              <div className="relative aspect-[1024/938] w-full overflow-hidden rounded-2xl bg-navy-800">
                 <Image
                   src={BUSINESS_INFO.founderImage}
                   alt={`${BUSINESS_INFO.founder}, ${BUSINESS_INFO.founderTitle} of ${BUSINESS_INFO.name}`}
-                  width={56}
-                  height={56}
+                  width={1024}
+                  height={938}
                   className="h-full w-full object-cover object-top"
                 />
-              </span>
-              <div>
-                <p className="font-display text-sm font-extrabold leading-tight text-navy-900">
+              </div>
+              <div className="px-3 pb-2 pt-4 text-center text-white">
+                <p className="font-display text-xl font-extrabold uppercase tracking-wide sm:text-2xl">
                   {BUSINESS_INFO.founder}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-sapphire-600">
+                <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.22em] text-gold-400 ring-1 ring-gold-400/30">
                   <UserCheck className="h-3.5 w-3.5" />
                   {BUSINESS_INFO.founderTitle}
                 </p>
@@ -274,24 +264,24 @@ export default async function HomePage() {
               provide comfortable travel experiences, personalised services and
               unforgettable holiday memories.
             </p>
-            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-ice-200 bg-ice-50 p-5 sm:flex-row sm:items-center">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl ring-2 ring-navy-900/10 shadow-sm">
+            <div className="mt-6 flex items-center gap-4 rounded-2xl border border-ice-200 bg-ice-50 p-5">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full ring-2 ring-navy-900/10 shadow-sm">
                 <Image
-                  src={BUSINESS_INFO.founderImage}
-                  alt={`${BUSINESS_INFO.founder} — ${BUSINESS_INFO.founderTitle}`}
-                  width={80}
-                  height={80}
-                  className="h-full w-full object-cover object-top"
+                  src={BUSINESS_INFO.logoPath}
+                  alt="MAHIMA HOLIDAYZ Logo"
+                  width={56}
+                  height={56}
+                  className="h-full w-full scale-[1.08] object-cover"
                 />
-              </div>
+              </span>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-sapphire-600">
-                  {BUSINESS_INFO.founderTitle}
+                  {BUSINESS_INFO.founderTitle} &amp; Head Office
                 </p>
                 <p className="mt-0.5 font-display text-lg font-extrabold text-navy-900">
                   {BUSINESS_INFO.founder}
                 </p>
-                <p className="mt-1 text-sm text-slate-600">{BUSINESS_INFO.fullAddress}</p>
+                <p className="mt-0.5 text-sm text-slate-600">{BUSINESS_INFO.fullAddress}</p>
               </div>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
