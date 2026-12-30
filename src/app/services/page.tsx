@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { SERVICES, buildWhatsAppUrl } from "@/lib/constants";
+import { ServiceIcon } from "@/components/ServiceIcon";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+
+export const metadata: Metadata = {
+  title: "Our Services",
+  description:
+    "Explore all 11 travel services from MAHIMA HOLIDAYZ: Domestic & International Tour Packages, Flight Ticket Booking, Honeymoon, School, College, Doctors Special, Corporate, Visa Assistance, Family & Group Tours.",
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <section className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-24">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/destinations/singapore.jpg"
+          alt="Singapore Marina Bay skyline"
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/80 to-navy-900/60"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">
+            End-to-End Travel Expertise
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Our Travel Services
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-slate-200 sm:text-lg">
+            Every journey deserves dedicated planning. Discover all 11 specialised
+            travel services offered by MAHIMA HOLIDAYZ.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-ice-50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((service, index) => (
+              <article
+                id={service.id}
+                key={service.id}
+                className="scroll-mt-24 flex flex-col rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-sapphire-500/30 hover:shadow-lg"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-900 text-white shadow-md">
+                    <ServiceIcon name={service.icon} className="h-7 w-7" />
+                  </span>
+                  <span className="font-display text-xs font-bold text-slate-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h2 className="mt-6 font-display text-xl font-bold text-navy-900">
+                  {service.title}
+                </h2>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  {service.description}
+                </p>
+
+                <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-5">
+                  <a
+                    href={buildWhatsAppUrl(service.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-whatsapp-dark"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    <span>WhatsApp Enquiry</span>
+                  </a>
+                  {service.category === "domestic" && (
+                    <Link
+                      href="/domestic-tours"
+                      className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-ice-50"
+                    >
+                      <span>View Tours</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                  {service.category === "international" && (
+                    <Link
+                      href="/international-tours"
+                      className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-ice-50"
+                    >
+                      <span>View Tours</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
