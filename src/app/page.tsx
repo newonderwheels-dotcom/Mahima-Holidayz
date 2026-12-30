@@ -326,9 +326,10 @@ export default async function HomePage() {
                 Real Journeys &amp; Happy Travellers
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
-                Real photographs from MAHIMA HOLIDAYZ family tours, school trips, hill
-                station escapes, coach departures, jeep safaris, and Shirdi pilgrimage
-                journeys over the past 17 years.
+                Real photographs from MAHIMA HOLIDAYZ Family Tour Packages, School and
+                College Tour Packages, Corporate Tours, hill station escapes, coach
+                departures, jeep safaris, and Shirdi pilgrimage journeys over the past 17
+                years.
               </p>
             </div>
             <Link
@@ -369,8 +370,8 @@ export default async function HomePage() {
               },
               {
                 src: "/images/tours/tourist-coach-night-departure.jpeg",
-                title: "Group Coach Tours",
-                subtitle: "Well-coordinated departures across South India",
+                title: "Corporate Tours & Group Coach Trips",
+                subtitle: "Coordinated corporate outings & group departures across South India",
                 aspect: "aspect-[4/3]",
               },
               {

@@ -204,12 +204,15 @@ export function ContactForm({ packageOptions, defaultPackage = "" }: ContactForm
                 {pkg.title}
               </option>
             ))}
+            <option value="Honeymoon Trips">Honeymoon Trips</option>
+            <option value="Family Tour Packages">Family Tour Packages</option>
+            <option value="School and College Tour Packages">
+              School and College Tour Packages
+            </option>
+            <option value="Corporate Tours">Corporate Tours</option>
+            <option value="Doctors Special Tour">Doctors Special Tour</option>
             <option value="Flight Ticket Booking">Flight Ticket Booking</option>
             <option value="Visa Assistance">Visa Assistance</option>
-            <option value="School / College / Corporate Tour">
-              School / College / Corporate Tour
-            </option>
-            <option value="Doctors Special Tour">Doctors Special Tour</option>
             <option value="Custom Holiday Package">Custom Holiday Package</option>
           </select>
         </div>

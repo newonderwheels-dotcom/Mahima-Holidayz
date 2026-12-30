@@ -41,8 +41,9 @@ export default async function InternationalToursPage() {
             International Tour Packages
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-200 sm:text-lg">
-            Unforgettable international group tours and customised holidays to Dubai,
-            Malaysia, Singapore, Switzerland, Paris, Rome, and Europe.
+            Unforgettable international group tours, Honeymoon Trips, Family Tour
+            Packages, Corporate Tours, and customised holidays to Dubai, Malaysia,
+            Singapore, Switzerland, Paris, Rome, and Europe.
           </p>
         </div>
       </section>

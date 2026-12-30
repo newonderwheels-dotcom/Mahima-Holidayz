@@ -44,7 +44,7 @@ A modern, responsive Next.js + TypeScript + Tailwind CSS website for **MAHIMA HO
    ```
 
 ## Included Tour Packages
-- **Shimla – Manali Honeymoon** (`6 Nights / 7 Days` — ₹25,999 for 2 Adults)
+- **Shimla – Manali Honeymoon** (`6 Nights / 7 Days` — Price on Enquiry)
 - **Dubai Shopping Festival** (`4 Nights / 5 Days` — ₹1,25,000 per person)
 - **Delhi – Agra – Kashmir Group Tour** (`10 Nights / 11 Days` — ₹19,000 per person)
 - **Malaysia Tour** (`4 Nights / 5 Days` — Price on Enquiry)

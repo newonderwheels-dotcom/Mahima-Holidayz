@@ -81,8 +81,8 @@ export const INITIAL_SITE_STORE: SiteStore = {
       category: "domestic",
       tags: ["Honeymoon", "Mountains", "Domestic"],
       duration: "6 Nights / 7 Days",
-      price: 25999,
-      priceLabel: "for 2 Adults",
+      price: null,
+      priceLabel: "Contact for pricing",
       shortDescription:
         "A romantic 6 Nights / 7 Days journey covering Manali, Solang Valley, Kullu, Naggar Castle, Shimla, and Kufri with return transfer to Delhi.",
       bannerImage: "/images/destinations/manali.jpg",
@@ -149,7 +149,7 @@ export const INITIAL_SITE_STORE: SiteStore = {
       bookingConditions: [],
       importantInfo: [
         "Exact hotel names, inclusions, exclusions, and poster details are available from our original package poster. Please contact us on WhatsApp for the latest copy.",
-        "Package price shown is ₹25,999 for 2 Adults as provided.",
+        "Package pricing is shared on WhatsApp enquiry based on your preferred travel dates and requirements.",
       ],
       featured: true,
       sortOrder: 1,

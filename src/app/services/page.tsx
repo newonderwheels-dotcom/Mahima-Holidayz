@@ -129,7 +129,7 @@ export default function ServicesPage() {
                 },
                 {
                   src: "/images/tours/tourist-coach-night-departure.jpeg",
-                  label: "Group & Coach Tours",
+                  label: "Corporate Tours & Group Trips",
                 },
                 {
                   src: "/images/tours/founder-family-hotel-welcome.jpeg",

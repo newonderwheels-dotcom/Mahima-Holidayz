@@ -113,8 +113,8 @@ export function Footer() {
           <h3 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-white">
             Travel Services
           </h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {SERVICES.slice(0, 7).map((service) => (
+          <ul className="mt-4 space-y-2 text-sm">
+            {SERVICES.map((service) => (
               <li key={service.id}>
                 <Link
                   href={`/services#${service.id}`}

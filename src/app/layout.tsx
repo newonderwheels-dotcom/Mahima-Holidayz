@@ -51,6 +51,10 @@ export const metadata: Metadata = {
     "Palayamkottai tour operator",
     "domestic tour packages",
     "international tour packages",
+    "Honeymoon Trips",
+    "Family Tour Packages",
+    "School and College Tour Packages",
+    "Corporate Tours",
     "Shimla Manali honeymoon package",
     "Dubai Shopping Festival tour",
     "Delhi Agra Kashmir group tour",
@@ -65,7 +69,7 @@ export const metadata: Metadata = {
     siteName: BUSINESS_INFO.name,
     title: "MAHIMA HOLIDAYZ | Explore The World With Us",
     description:
-      "Premium domestic & international tour packages from Tirunelveli, Tamil Nadu. Founded by V. Balaji Venkatraman.",
+      "Direct supplier with best price and best service for the past 17 years: domestic & international tour packages, Honeymoon Trips, Family Tour Packages, School and College Tour Packages & Corporate Tours from Tirunelveli. FOUNDER: V. Balaji Venkatraman.",
     images: [
       {
         url: "/images/destinations/paris.jpg",

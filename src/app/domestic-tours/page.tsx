@@ -41,9 +41,9 @@ export default async function DomesticToursPage() {
             Domestic Tour Packages
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-200 sm:text-lg">
-            Curated Indian holidays spanning the snow peaks of Kashmir, Manali, and
-            Shimla, heritage monuments in Delhi &amp; Agra, tranquil Kerala backwaters,
-            and Goa beaches.
+            Curated Indian holidays including Honeymoon Trips, Family Tour Packages,
+            School and College Tour Packages, and Corporate Tours across Kashmir, Manali,
+            Shimla, Delhi &amp; Agra, Kerala backwaters, and Goa beaches.
           </p>
         </div>
       </section>

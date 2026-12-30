@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact MAHIMA HOLIDAYZ in Palayamkottai, Tirunelveli, Tamil Nadu. Founder: V. Balaji Venkatraman. Phone / WhatsApp: 7010988165. Email: mahimaholidayz@gmail.com.",
+    "Contact MAHIMA HOLIDAYZ in Palayamkottai, Tirunelveli, Tamil Nadu. FOUNDER: V. Balaji Venkatraman. Domestic & international tour packages, Honeymoon Trips, Family Tour Packages, School and College Tour Packages, Corporate Tours. Phone / WhatsApp: 7010988165. Email: mahimaholidayz@gmail.com.",
 };
 
 export default async function ContactPage({
@@ -43,8 +43,9 @@ export default async function ContactPage({
             Contact MAHIMA HOLIDAYZ
           </h1>
           <p className="mt-4 max-w-2xl text-base text-slate-200 sm:text-lg">
-            Reach out for domestic or international holiday packages, flight tickets,
-            honeymoons, group tours, or visa assistance.
+            Reach out for domestic or international tour packages, Honeymoon Trips,
+            Family Tour Packages, School and College Tour Packages, Corporate Tours,
+            flight tickets, or visa assistance.
           </p>
         </div>
       </section>
