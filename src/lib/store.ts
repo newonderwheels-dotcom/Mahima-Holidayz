@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import type {
   CustomerEnquiry,
@@ -13,8 +14,14 @@ import type {
 import { INITIAL_SITE_STORE } from "./seed-data";
 import { getSupabaseAdmin } from "./supabase";
 
-const LOCAL_DB_DIR = path.join(process.cwd(), ".data");
+// On Vercel / serverless environments, process.cwd() is read-only.
+// Use os.tmpdir() when running on Vercel, otherwise ./.data locally.
+const LOCAL_DB_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "mahima-holidayz-data")
+  : path.join(process.cwd(), ".data");
 const LOCAL_DB_FILE = path.join(LOCAL_DB_DIR, "db.json");
+
+let memoryStore: SiteStore | null = null;
 
 async function readLocalStore(): Promise<SiteStore> {
   try {
@@ -27,16 +34,24 @@ async function readLocalStore(): Promise<SiteStore> {
       enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : [],
     };
   } catch {
-    await writeLocalStore(INITIAL_SITE_STORE);
-    return structuredClone(INITIAL_SITE_STORE);
+    // Never write to disk during a read; return in-memory / seed data safely.
+    if (!memoryStore) {
+      memoryStore = structuredClone(INITIAL_SITE_STORE);
+    }
+    return memoryStore;
   }
 }
 
 async function writeLocalStore(store: SiteStore): Promise<void> {
-  await fs.mkdir(LOCAL_DB_DIR, { recursive: true });
-  const tmpFile = `${LOCAL_DB_FILE}.${process.pid}.tmp`;
-  await fs.writeFile(tmpFile, JSON.stringify(store, null, 2), "utf8");
-  await fs.rename(tmpFile, LOCAL_DB_FILE);
+  memoryStore = store;
+  try {
+    await fs.mkdir(LOCAL_DB_DIR, { recursive: true });
+    const tmpFile = `${LOCAL_DB_FILE}.${process.pid}.tmp`;
+    await fs.writeFile(tmpFile, JSON.stringify(store, null, 2), "utf8");
+    await fs.rename(tmpFile, LOCAL_DB_FILE);
+  } catch {
+    // Gracefully fall back to in-memory store on read-only filesystems.
+  }
 }
 
 // ---------- Mappers for Supabase snake_case rows ----------
@@ -158,18 +173,22 @@ export function getDataBackendMode(): "supabase" | "local" {
 // ---------- Packages ----------
 
 export async function getPackages(): Promise<TourPackage[]> {
-  const supa = getSupabaseAdmin();
-  if (supa) {
-    const { data, error } = await supa
-      .from("packages")
-      .select("*")
-      .order("sort_order", { ascending: true });
-    if (!error && data && data.length > 0) {
-      return data.map((r) => mapPackageFromRow(r as Record<string, unknown>));
+  try {
+    const supa = getSupabaseAdmin();
+    if (supa) {
+      const { data, error } = await supa
+        .from("packages")
+        .select("*")
+        .order("sort_order", { ascending: true });
+      if (!error && data && data.length > 0) {
+        return data.map((r) => mapPackageFromRow(r as Record<string, unknown>));
+      }
+      if (!error && data && data.length === 0) {
+        return INITIAL_SITE_STORE.packages;
+      }
     }
-    if (!error && data && data.length === 0) {
-      return INITIAL_SITE_STORE.packages;
-    }
+  } catch (err) {
+    console.error("getPackages Supabase fallback:", err);
   }
   const store = await readLocalStore();
   return [...store.packages].sort((a, b) => a.sortOrder - b.sortOrder);
@@ -225,19 +244,23 @@ export async function deletePackage(id: string): Promise<void> {
 // ---------- Banners ----------
 
 export async function getBanners(onlyActive = false): Promise<HeroBanner[]> {
-  const supa = getSupabaseAdmin();
-  if (supa) {
-    let query = supa.from("banners").select("*").order("sort_order", { ascending: true });
-    if (onlyActive) query = query.eq("active", true);
-    const { data, error } = await query;
-    if (!error && data && data.length > 0) {
-      return data.map((r) => mapBannerFromRow(r as Record<string, unknown>));
+  try {
+    const supa = getSupabaseAdmin();
+    if (supa) {
+      let query = supa.from("banners").select("*").order("sort_order", { ascending: true });
+      if (onlyActive) query = query.eq("active", true);
+      const { data, error } = await query;
+      if (!error && data && data.length > 0) {
+        return data.map((r) => mapBannerFromRow(r as Record<string, unknown>));
+      }
+      if (!error && data && data.length === 0) {
+        return onlyActive
+          ? INITIAL_SITE_STORE.banners.filter((b) => b.active)
+          : INITIAL_SITE_STORE.banners;
+      }
     }
-    if (!error && data && data.length === 0) {
-      return onlyActive
-        ? INITIAL_SITE_STORE.banners.filter((b) => b.active)
-        : INITIAL_SITE_STORE.banners;
-    }
+  } catch (err) {
+    console.error("getBanners Supabase fallback:", err);
   }
 
   const store = await readLocalStore();
@@ -302,18 +325,22 @@ export async function deleteBanner(id: string): Promise<void> {
 // ---------- Gallery ----------
 
 export async function getGallery(): Promise<GalleryItem[]> {
-  const supa = getSupabaseAdmin();
-  if (supa) {
-    const { data, error } = await supa
-      .from("gallery_items")
-      .select("*")
-      .order("sort_order", { ascending: true });
-    if (!error && data && data.length > 0) {
-      return data.map((r) => mapGalleryFromRow(r as Record<string, unknown>));
+  try {
+    const supa = getSupabaseAdmin();
+    if (supa) {
+      const { data, error } = await supa
+        .from("gallery_items")
+        .select("*")
+        .order("sort_order", { ascending: true });
+      if (!error && data && data.length > 0) {
+        return data.map((r) => mapGalleryFromRow(r as Record<string, unknown>));
+      }
+      if (!error && data && data.length === 0) {
+        return INITIAL_SITE_STORE.gallery;
+      }
     }
-    if (!error && data && data.length === 0) {
-      return INITIAL_SITE_STORE.gallery;
-    }
+  } catch (err) {
+    console.error("getGallery Supabase fallback:", err);
   }
 
   const store = await readLocalStore();

@@ -25,10 +25,20 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mahimaholidayz.com";
+function getSafeSiteUrl(): URL {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (raw) {
+    try {
+      return new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+    } catch {
+      // Fallback below
+    }
+  }
+  return new URL("https://mahima-holidayz.vercel.app");
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: getSafeSiteUrl(),
   title: {
     default: "MAHIMA HOLIDAYZ | Domestic & International Travel Agency in Tirunelveli",
     template: "%s | MAHIMA HOLIDAYZ",
