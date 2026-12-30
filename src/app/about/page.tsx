@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about MAHIMA HOLIDAYZ in Tirunelveli, Tamil Nadu, led by Director V. Balaji. Domestic and international tour packages, flights, honeymoon trips, group tours & visa assistance.",
+    "Learn about MAHIMA HOLIDAYZ in Tirunelveli, Tamil Nadu, founded by V. Balaji Venkatraman. Domestic and international tour packages, flights, honeymoon trips, group tours & visa assistance.",
 };
 
 export default function AboutPage() {
@@ -99,22 +99,38 @@ export default function AboutPage() {
               />
             </div>
 
-            {/* Director Highlight Card */}
+            {/* Founder Highlight Card */}
             <div className="rounded-3xl border border-ice-200 bg-gradient-to-br from-navy-900 to-navy-800 p-7 text-white shadow-xl">
-              <div className="flex items-center gap-3 text-gold-400">
-                <UserCheck className="h-6 w-6" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em]">
-                  Leadership
-                </span>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl ring-2 ring-gold-400/70 shadow-lg">
+                  <Image
+                    src={BUSINESS_INFO.founderImage}
+                    alt={`${BUSINESS_INFO.founder}, ${BUSINESS_INFO.founderTitle} of ${BUSINESS_INFO.name}`}
+                    width={112}
+                    height={112}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 text-gold-400">
+                    <UserCheck className="h-4 w-4" />
+                    <span className="text-xs font-bold uppercase tracking-[0.2em]">
+                      {BUSINESS_INFO.founderTitle}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 font-display text-2xl font-extrabold leading-tight">
+                    {BUSINESS_INFO.founder}
+                  </h2>
+                  <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
+                    {BUSINESS_INFO.name} • Tirunelveli
+                  </p>
+                </div>
               </div>
-              <h2 className="mt-3 font-display text-2xl font-extrabold">
-                Director: {BUSINESS_INFO.director}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-200">
-                Under the dedicated leadership of Director V. Balaji, MAHIMA HOLIDAYZ
-                serves families, honeymooners, students, doctors, and corporate groups
-                from Palayamkottai, Tirunelveli and across Tamil Nadu with personal care
-                and transparent guidance.
+              <p className="mt-5 text-sm leading-relaxed text-slate-200">
+                Under the dedicated leadership of Founder {BUSINESS_INFO.founder}, MAHIMA
+                HOLIDAYZ serves families, honeymooners, students, doctors, and corporate
+                groups from Palayamkottai, Tirunelveli and across Tamil Nadu with personal
+                care and transparent guidance.
               </p>
               <div className="mt-5 space-y-2 border-t border-white/15 pt-4 text-sm text-slate-200">
                 <p className="flex items-start gap-2">

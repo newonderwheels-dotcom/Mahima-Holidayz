@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     siteName: BUSINESS_INFO.name,
     title: "MAHIMA HOLIDAYZ | Explore The World With Us",
     description:
-      "Premium domestic & international tour packages from Tirunelveli, Tamil Nadu. Directed by V. Balaji.",
+      "Premium domestic & international tour packages from Tirunelveli, Tamil Nadu. Founded by V. Balaji Venkatraman.",
     images: [
       {
         url: "/images/destinations/paris.jpg",

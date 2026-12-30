@@ -4,7 +4,7 @@ A modern, responsive Next.js + TypeScript + Tailwind CSS website for **MAHIMA HO
 
 ## Business Details
 - **Business Name:** MAHIMA HOLIDAYZ
-- **Director:** V. Balaji
+- **Founder:** V. Balaji Venkatraman
 - **Phone / WhatsApp:** 7010988165
 - **Email:** mahimaholidayz@gmail.com
 - **Address:** L.121 Police Colony, Shanthi Nagar, Palayamkottai, Tirunelveli, Tamil Nadu.

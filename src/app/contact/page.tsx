@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ExternalLink, Mail, MapPin, UserCheck } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, Mail, MapPin } from "lucide-react";
 import { BUSINESS_INFO, buildWhatsAppUrl } from "@/lib/constants";
 import { getPackages } from "@/lib/store";
 import { ContactForm } from "@/components/ContactForm";
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact MAHIMA HOLIDAYZ in Palayamkottai, Tirunelveli, Tamil Nadu. Director: V. Balaji. Phone / WhatsApp: 7010988165. Email: mahimaholidayz@gmail.com.",
+    "Contact MAHIMA HOLIDAYZ in Palayamkottai, Tirunelveli, Tamil Nadu. Founder: V. Balaji Venkatraman. Phone / WhatsApp: 7010988165. Email: mahimaholidayz@gmail.com.",
 };
 
 export default async function ContactPage({
@@ -61,16 +62,22 @@ export default async function ContactPage({
               </h2>
 
               <ul className="mt-6 space-y-5 text-sm">
-                <li className="flex items-start gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-400">
-                    <UserCheck className="h-5 w-5" />
+                <li className="flex items-center gap-3.5">
+                  <span className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl ring-2 ring-gold-400/60 shadow-md">
+                    <Image
+                      src={BUSINESS_INFO.founderImage}
+                      alt={`${BUSINESS_INFO.founder}, ${BUSINESS_INFO.founderTitle}`}
+                      width={56}
+                      height={56}
+                      className="h-full w-full object-cover object-top"
+                    />
                   </span>
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-slate-400">
-                      Director
+                    <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">
+                      {BUSINESS_INFO.founderTitle}
                     </p>
                     <p className="mt-0.5 text-base font-bold text-white">
-                      {BUSINESS_INFO.director}
+                      {BUSINESS_INFO.founder}
                     </p>
                   </div>
                 </li>

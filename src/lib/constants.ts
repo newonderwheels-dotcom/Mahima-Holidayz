@@ -1,6 +1,8 @@
 export const BUSINESS_INFO = {
   name: "MAHIMA HOLIDAYZ",
-  director: "V. Balaji",
+  founder: "V. Balaji Venkatraman",
+  founderTitle: "Founder",
+  founderImage: "/images/founder-balaji.jpg",
   phone: "7010988165",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917010988165",
   email: "mahimaholidayz@gmail.com",
