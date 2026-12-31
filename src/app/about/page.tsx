@@ -76,8 +76,11 @@ export default function AboutPage() {
                 School and College Tour Packages
               </strong>
               ,{" "}
-              <strong className="font-semibold text-navy-900">Corporate Tours</strong>,
-              doctors special tours, flight bookings, and visa assistance — delivering the{" "}
+              <strong className="font-semibold text-navy-900">
+                Corporate Tours &amp; Conference Meetings (with all arrangements)
+              </strong>
+              , doctors special tours, flight bookings, and visa assistance — delivering
+              the{" "}
               <strong className="font-bold text-navy-900">
                 best price and best service
               </strong>
@@ -89,7 +92,7 @@ export default function AboutPage() {
                 "Domestic & international tour packages",
                 "Honeymoon Trips & Family Tour Packages",
                 "School and College Tour Packages",
-                "Corporate Tours & doctors special packages",
+                "Corporate Tours & Conference Meetings (all arrangements)",
                 "Direct supplier — best price & best service",
                 "Past 17 years of trusted travel experience",
                 "Flight ticket booking support",

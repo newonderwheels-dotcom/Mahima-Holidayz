@@ -92,6 +92,7 @@ export function Footer() {
               { href: "/about", label: "About Us" },
               { href: "/domestic-tours", label: "Domestic Tours" },
               { href: "/international-tours", label: "International Tours" },
+              { href: "/corporate-tours", label: "Corporate Tours" },
               { href: "/services", label: "Our Services" },
               { href: "/gallery", label: "Photo Gallery" },
               { href: "/contact", label: "Contact Us" },

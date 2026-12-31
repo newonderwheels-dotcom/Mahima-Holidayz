@@ -118,9 +118,9 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "corporate-tour-packages",
-    title: "Corporate Tour Packages",
+    title: "Corporate Tours & Conference Meetings",
     description:
-      "Seamless corporate outings, team retreats, conference travel, and incentive tours across India and abroad.",
+      "Corporate tours and corporate conference meetings with all arrangements — conference hall & AV setup, hotel stays, catering, flights, coaches, team outings, and incentive tours across India and abroad.",
     icon: "briefcase",
     category: "general",
   },

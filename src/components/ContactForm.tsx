@@ -209,7 +209,9 @@ export function ContactForm({ packageOptions, defaultPackage = "" }: ContactForm
             <option value="School and College Tour Packages">
               School and College Tour Packages
             </option>
-            <option value="Corporate Tours">Corporate Tours</option>
+            <option value="Corporate Tours & Conference Meetings">
+              Corporate Tours &amp; Conference Meetings
+            </option>
             <option value="Doctors Special Tour">Doctors Special Tour</option>
             <option value="Flight Ticket Booking">Flight Ticket Booking</option>
             <option value="Visa Assistance">Visa Assistance</option>

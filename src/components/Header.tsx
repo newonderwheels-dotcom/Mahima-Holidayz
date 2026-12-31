@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/about", label: "About Us" },
   { href: "/domestic-tours", label: "Domestic Tours" },
   { href: "/international-tours", label: "International Tours" },
+  { href: "/corporate-tours", label: "Corporate Tours" },
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact Us" },
@@ -92,7 +93,7 @@ export function Header() {
         {/* Desktop Nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 lg:flex xl:gap-2"
+          className="hidden items-center gap-0.5 lg:flex xl:gap-1.5"
         >
           {NAV_LINKS.map((link) => {
             const active =
@@ -104,7 +105,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire-600 ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sapphire-600 xl:px-3 xl:text-sm ${
                   active
                     ? "bg-ice-100 text-navy-900 font-semibold"
                     : "text-slate-700 hover:bg-ice-50 hover:text-navy-900"

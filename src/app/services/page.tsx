@@ -93,6 +93,15 @@ export default function ServicesPage() {
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   )}
+                  {service.id === "corporate-tour-packages" && (
+                    <Link
+                      href="/corporate-tours"
+                      className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-ice-50"
+                    >
+                      <span>View Details</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}
